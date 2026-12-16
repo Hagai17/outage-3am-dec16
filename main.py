@@ -25,6 +25,8 @@ def validate_line(line: str) -> str:
     """
     if not line.strip():
         raise ValueError("status line must not be blank")
+    if "\n" in line or "\r" in line:
+        raise ValueError("status line must be a single line")
     if len(line) > MAX_LINE_LENGTH:
         raise ValueError(
             f"status line is {len(line)} characters; "
